@@ -1,0 +1,46 @@
+# ============================
+# Postfix - Configuration sécurisée
+# Debian 12 Durci
+# ============================
+
+# Identité
+myhostname = mail.exemple.local
+mydomain = exemple.local
+myorigin = $mydomain
+
+inet_interfaces = all
+inet_protocols = all
+
+# Réception locale
+mydestination = localhost
+
+# Anti-open relay
+mynetworks = 127.0.0.0/8
+
+smtpd_recipient_restrictions =
+    permit_mynetworks,
+    permit_sasl_authenticated,
+    reject_unauth_destination
+
+# TLS
+smtpd_tls_cert_file=/etc/ssl/certs/mail.pem
+smtpd_tls_key_file=/etc/ssl/private/mail.key
+smtpd_use_tls=yes
+smtpd_tls_security_level=may
+
+smtp_tls_security_level=may
+
+# SASL via Dovecot
+smtpd_sasl_auth_enable = yes
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+
+smtpd_sasl_security_options = noanonymous
+broken_sasl_auth_clients = yes
+
+# Sécurité
+disable_vrfy_command = yes
+strict_rfc821_envelopes = yes
+
+# Logs
+maillog_file = /var/log/mail.log

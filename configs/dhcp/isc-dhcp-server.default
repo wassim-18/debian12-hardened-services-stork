@@ -1,0 +1,6 @@
+# /etc/default/isc-dhcp-server
+# Interface(s) sur lesquelles le serveur DHCP écoute
+# Adapte selon ton interface LAN (ex: enp0s8)
+
+INTERFACESv4="enp0s8"
+INTERFACESv6=""

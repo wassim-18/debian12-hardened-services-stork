@@ -1,0 +1,14 @@
+$TTL 86400
+
+@   IN  SOA ns1.exemple.local. admin.exemple.local. (
+        2026012701
+        3600
+        1800
+        604800
+        86400 )
+
+; NS
+@       IN  NS      ns1.exemple.local.
+
+; PTR
+10      IN  PTR     server.exemple.local.

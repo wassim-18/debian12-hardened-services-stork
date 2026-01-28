@@ -1,0 +1,82 @@
+# ============================
+# Fail2Ban - Configuration globale
+# Debian 12 Durci
+# ============================
+
+[DEFAULT]
+
+# Temps de bannissement
+bantime = 1h
+findtime = 10m
+maxretry = 3
+
+# Backend systemd (Debian 12)
+backend = systemd
+
+# Action firewall (iptables/nftables auto)
+banaction = nftables-multiport
+
+destemail = admin@exemple.local
+sender = fail2ban@exemple.local
+
+# (Optionnel) Envoi email
+# action = %(action_mwl)s
+
+
+# ============================
+# SSH
+# ============================
+
+[sshd]
+enabled = true
+port = ssh
+filter = sshd
+logpath = %(sshd_log)s
+
+
+# ============================
+# NGINX Auth
+# ============================
+
+[nginx-http-auth]
+enabled = true
+logpath = /var/log/nginx/error.log
+
+
+# ============================
+# NGINX Bad Bots
+# ============================
+
+[nginx-badbots]
+enabled = true
+logpath = /var/log/nginx/access.log
+
+
+# ============================
+# POSTFIX
+# ============================
+
+[postfix]
+enabled = true
+port = smtp,submission,465
+logpath = /var/log/mail.log
+
+
+# ============================
+# DOVECOT
+# ============================
+
+[dovecot]
+enabled = true
+port = pop3,pop3s,imap,imaps
+logpath = /var/log/mail.log
+
+
+# ============================
+# PROFTPD (FTP)
+# ============================
+
+[proftpd]
+enabled = true
+port = ftp,ftp-data,ftps,ftpes
+logpath = /var/log/proftpd/proftpd.log

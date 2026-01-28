@@ -1,0 +1,11 @@
+// Zones DNS locales - Projet Debian 12 Durci
+
+zone "exemple.local" {
+    type master;
+    file "/etc/bind/db.exemple.local";
+};
+
+zone "56.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.192";
+};

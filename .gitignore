@@ -1,0 +1,9 @@
+```gitignore
+*.log
+*.bak
+*.tmp
+*.swp
+.env
+*.key
+*.pem
+secrets/
